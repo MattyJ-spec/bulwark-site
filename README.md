@@ -14,8 +14,9 @@ Static, no backend. Everything computes in the visitor's browser using the compi
 - Site settings live in `site.config.json`; change a value, run `node build.mjs`, commit the rebuilt pages. Empty values switch the feature off.
   - `cloudflareToken`: the site token from a Cloudflare Web Analytics account (free; add the site by hostname, choose the manual JS snippet, copy the token). Adds the cookieless beacon to every page. The token is public in page source by design.
   - `buttondownUsername`: a Buttondown username. Brings back the cockpit waitlist form, its menu link and the lines that point to it. Empty: no waitlist anywhere.
-  - `contactEmail`: shown on `rule-review.html`. Empty: the page asks firms to reply to the message they received.
+  - `contactEmail`: shown on `rule-review.html` and the Terms page. Empty: the Rule Review page asks firms to reply to the message they received and the Terms page shows a marked slot.
+  - `entityLine`: the operator line on the Terms page, for example `Operated by <name>, ABN <number>.` Empty: a marked slot. **Fill both slots before merging.**
 - `rule-review.html` is the page for prop firms. Its wording follows the outreach messages; keep the two in step, and keep the price off the page unless the offer changes.
-- docs/legal.html is a non-lawyer draft (v0.1) — solicitor review is a Stage-1 item.
+- docs/legal.html is a non-lawyer draft (v0.2, rewritten 13 Dec 2026 to match the free site) — solicitor review is a Stage-1 item.
 - Rebuild after any preset change: `node build.mjs` (needs `npm i marked@18.0.13` once; docs come from ./docs-src). Never hand-edit js/engine.js — compiled from Documents\PCAS\03_engine.
 - Standing obligation: every page the presets cite is read again at a desk before each release that changes rule data — in full where the page has changed, for its date and every figure used where it has not, and with every account size, plan and option selected where a table has a selector (verifiedAsOf rolls only on such a read; a rule change is a new dated id — Founding Rule 7); a weekly automated check covers only the pages it can open.

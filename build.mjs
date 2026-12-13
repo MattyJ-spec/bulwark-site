@@ -6,7 +6,9 @@ import { computeState } from "./js/engine.js";
 // Site settings (site.config.json). Each value is optional; an empty value switches its feature off:
 //   cloudflareToken    — Cloudflare Web Analytics site token: adds the cookieless beacon to every page.
 //   buttondownUsername — Buttondown username: shows the cockpit waitlist form. Empty: no waitlist anywhere on the site.
-//   contactEmail       — address shown on the Rule Review page. Empty: the page asks firms to reply to the message they received.
+//   contactEmail       — address shown on the Rule Review page and the Terms page. Empty: the Rule Review page asks firms to reply
+//                        to the message they received, and the Terms page shows a marked slot.
+//   entityLine         — the operator line on the Terms page, e.g. "Operated by <name>, ABN <number>." Empty: a marked slot.
 const cfg = existsSync("site.config.json") ? JSON.parse(readFileSync("site.config.json", "utf8")) : {};
 const cfgValue = (name, re) => {
   const v = String(cfg[name] ?? "").trim();
@@ -17,6 +19,15 @@ const cloudflareToken = cfgValue("cloudflareToken", /^[A-Za-z0-9_-]{1,200}$/);
 const buttondownUsername = cfgValue("buttondownUsername", /^[A-Za-z0-9_-]{1,200}$/);
 const contactEmail = cfgValue("contactEmail", /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/);
 // Cloudflare's manual embed, as its Web Analytics FAQ gives it (read 2026-12-12 and 2026-12-13). No cookies, no cross-site identifier.
+const entityLine = String(cfg.entityLine ?? "").trim().replace(/[<>]/g, "");
+const SLOT = what => `<mark>[TO BE FILLED IN BEFORE GOING LIVE: ${what}]</mark>`;
+// The Terms page says what the build actually does: its visit-counting sentence follows the token, its operator and contact lines the config.
+const legalFill = md => md
+  .replace("{{ENTITY}}", entityLine || SLOT("operator name and ABN"))
+  .replace("{{CONTACT}}", contactEmail ? `<a href="mailto:${contactEmail}">${contactEmail}</a>` : SLOT("contact email"))
+  .replace("{{ANALYTICS}}", cloudflareToken
+    ? "Visits are counted with Cloudflare Web Analytics. It sets no cookies, does not fingerprint you and does not follow you across sites; it reports page views, referrers and page-load timings in aggregate. It does not see anything you type into a calculator."
+    : "This site does not count visits and carries no analytics script. If that changes, it will be a cookieless counter, and this page and the changelog will say so first.");
 const analyticsBeacon = cloudflareToken ? `
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cloudflareToken}"}'></script>` : "";
 
@@ -207,7 +218,7 @@ writeFileSync("index.html", noRestore(index));
 mkdirSync("docs", { recursive: true });
 for (const [src, out, title] of [["docs-src/quickstart.md", "docs/quickstart.html", "Quick-start — Bulwark"], ["docs-src/manual.md", "docs/manual.html", "User manual — Bulwark"], ["docs-src/legal.md", "docs/legal.html", "Terms, Privacy & Refunds — Bulwark"], ["docs-src/verify.md", "docs/verify.html", "How we verify firm rules — Bulwark"], ["docs-src/faq.md", "docs/faq.html", "FAQ — Bulwark"], ["docs-src/changelog.md", "docs/changelog.html", "Changelog and credits — Bulwark"]]) {
   if (!existsSync(src)) continue;
-  writeFileSync(out, `${head(title, title, "../")}<section style="border-top:0;padding-top:12px"><div class="doc">${marked.parse(readFileSync(src, "utf8"))}</div></section>${foot("../")}`);
+  writeFileSync(out, `${head(title, title, "../")}<section style="border-top:0;padding-top:12px"><div class="doc">${marked.parse(src === "docs-src/legal.md" ? legalFill(readFileSync(src, "utf8")) : readFileSync(src, "utf8"))}</div></section>${foot("../")}`);
 }
 writeFileSync("404.html", `${head("Not found — Bulwark", "Not found")}<section style="border-top:0"><h1>Nothing here.</h1><p class="sub"><a href="index.html">Back to Bulwark</a></p></section>${foot()}`);
 // ── Rule Review: the page for prop firms. Its wording follows the outreach messages; it states no price (sent on request). ──

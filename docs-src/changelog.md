@@ -6,6 +6,7 @@ Every change to the rules, the engine or the pages is listed here as a dated ent
 - **A page for prop firms.** "For prop firms" in the menu opens a plain description of the Bulwark Rule Review: a fixed-price check of one programme's published rules against sample account histories. It states no price, makes no claim about any firm, and repeats that Bulwark takes no commissions and does not rank firms.
 - **The waitlist is gone.** The sign-up form never accepted an address; the form, its menu link and the lines pointing to it are removed rather than left saying "opens with the launch".
 - **Wording narrowed to what is exactly true.** "Nothing leaves your device" now reads "your calculator numbers are not sent anywhere" (homepage, footer, Your own rules, manual). The calculators are unchanged: what you type is still computed in your browser and sent nowhere.
+- **Terms and privacy page rewritten to describe the site as it is.** The earlier draft described accounts, paid plans and card payments that do not exist. The page now says what is true today: a free site, no accounts, no sign-up, calculator numbers never leave the browser, pages served by GitHub Pages with Google Fonts.
 - **Visit counting is wired but off.** The site can carry Cloudflare Web Analytics, the cookieless counter the privacy page already names. No page carries it until a site token is set.
 
 ## 2026-12-12 — v0.4.0 (Apex ×8; the missing look-alike cautions; Stellar Lite note corrected; presets v1.12; engine v0.2.2 unchanged)
