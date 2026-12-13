@@ -29,7 +29,7 @@ A prop-firm challenge is lost at a **floor**, not at a target. Every firm publis
 
 **Cohort pages.** When a firm changes a rule for new accounts only, the program gets two calculators, each linking to the other: FTMO 1-Step (orders from / before 12 October 2026) and FTMO Futures Growth $100K and $150K (evaluations created from / before 5 November 2026). The cut-over stated on each page decides which is yours; where the firm does not say — a Reset, a re-issued account — the pages default to the tighter figure.
 
-One page per firm program, computed entirely in your browser — no signup, no account, nothing sent anywhere.
+One page per firm program, computed entirely in your browser — no signup, no account, no calculator numbers sent anywhere.
 
 **Enter, in order:** your account size · your **day-start value** (the page tells you which definition your firm uses — read it off the firm's dashboard, not your platform) · today's closed trades as a space-separated list (`450 -520 300`) · floating P&L of anything open · for trailing programs, your highest balance so far · your risk % and stop distance, and what one stop unit is worth per lot (leave it blank if unsure — Bulwark refuses to size rather than guess). On futures pages the stop is in points and the value is the contract's dollar value per point; both boxes start empty, and the size is a whole number of contracts.
 
@@ -59,4 +59,4 @@ Bulwark cannot see trades or positions your platform doesn't show it — anythin
 
 ## 8 · Editions and privacy
 
-The engine is free for one account — calculators and the cockpit alike. A Pro tier for the web cockpit (multiple accounts, statement import, alerts, audit export) comes later for those who want it; the floors will never be paywalled. Bulwark asks for no credentials, stores nothing from the calculators, and runs no advertising or affiliate arrangements with any firm or broker. Terms, privacy and refunds: [legal](legal.html).
+The engine is free for one account — calculators and the cockpit alike. A Pro tier for the web cockpit (multiple accounts, statement import, alerts, audit export) comes later for those who want it; the floors will never be paywalled. Bulwark asks for no credentials, stores no calculator entries, and runs no advertising or affiliate arrangements with any firm or broker. Terms, privacy and refunds: [legal](legal.html).
